@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Appreciation Project for You❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Appreciation Project for You ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
@@ -17,12 +17,14 @@
       justify-content: center;
       align-items: center;
       height: 100vh;
+      width: 100%;
       background-color: white;
       font-family: "Arial", sans-serif;
       transition: background-color 0.4s ease;
       text-align: center;
-      overflow: hidden;
+      overflow: hidden; /* Stops zooming/scrolling bug */
       position: relative;
+      touch-action: manipulation;
     }
 
     #message {
@@ -32,15 +34,17 @@
       animation: tilt-shaking 0.25s infinite;
       position: absolute;
       width: 90%;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
     }
 
     #counter {
       display: none;
       font-family: "Lobster", serif;
-      font-size: 42px; /* Fixed size to prevent drift */
+      font-size: 42px;
       font-style: italic;
       z-index: 20;
       position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%); /* Center fix */
     }
 
     #heart-container {
@@ -66,14 +70,18 @@
 
     #final-message {
       position: absolute;
-      font-size: 26px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      /* Fixed: clamp() bumped to fill the heart better */
+      font-size: clamp(22px, 7vw, 32px); 
       text-align: center;
-      width: 80%;
+      width: 85%;
+      max-width: 260px;
       opacity: 0;
       transition: opacity 1s ease;
       font-family: 'Lobster', cursive;
-      color: #7a0218; /* The deep red you liked */
-      line-height: 1.2;
+      color: #7a0218;
+      line-height: 1.1;
       z-index: 10;
     }
 
@@ -118,11 +126,11 @@
 
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
     @keyframes tilt-shaking { 
-      0%, 100% { transform: rotate(0deg); } 
-      25% { transform: rotate(3deg); } 
-      75% { transform: rotate(-3deg); } 
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); } 
+      25% { transform: translate(-50%, -50%) rotate(3deg); } 
+      75% { transform: translate(-50%, -50%) rotate(-3deg); } 
     }
-    .floating { position: absolute; animation: floatUp 4s linear infinite; z-index: 2; pointer-events: none; }
+    .floating { position: absolute; animation: floatUp 4s linear infinite; z-index: 2; pointer-events: none; white-space: nowrap; }
     @keyframes floatUp { 
       0% { transform: translateY(10vh) scale(1); opacity: 1; } 
       100% { transform: translateY(-110vh) scale(1.5); opacity: 0; } 
@@ -131,7 +139,7 @@
 </head>
 
 <body>
-  <p id="message">Tap Fastttt.. Lovellyy!! 😹❤️</p>
+  <p id="message">Tap Fastttt.. Lovelyyy!! 😹❤️</p>
   <p id="counter">0</p>
 
   <div id="heart-container">
@@ -164,7 +172,6 @@
     const revealBtn = document.getElementById('reveal-btn');
     const emojiArsenal = ['❤️', '💖', '✨', '🌸', '🌹', '💐', '🐱', '🦋', '⭐', '💕', '🫶🏻', 'Lovely', 'cutiee!', 'lovelyyy', 'cutieeeee'];
 
-    // Listen for taps anywhere on the screen
     body.addEventListener('pointerdown', () => {
       if (tapCount >= 14) return;
       tapCount++;
@@ -177,17 +184,14 @@
         document.getElementById('heart-container').style.opacity = '1';
       }
 
-      // Dynamic color shift for the counter
       let r = 85 + (tapCount * 3);
       let g = 85 - (tapCount * 6);
       let b = 85 - (tapCount * 4);
       counter.style.color = `rgb(${r}, ${g}, ${b})`;
 
-      // Smooth heart growth
       let scale = 1 + (tapCount * 0.045); 
       heart.style.transform = `scale(${scale})`;
 
-      // BG Color transition
       let intensity = tapCount * 6;
       body.style.backgroundColor = `rgb(255, ${255 - intensity}, ${255 - Math.floor(intensity/1.5)})`;
 
